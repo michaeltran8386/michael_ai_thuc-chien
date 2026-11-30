@@ -28,21 +28,22 @@ export const MemberSchema = z.object({
 });
 export type Member = z.infer<typeof MemberSchema>;
 
+export const FeaturedTeamProjectSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  techStack: z.array(z.string().min(1)),
+  status: z.string().min(1),
+});
+export type FeaturedTeamProject = z.infer<typeof FeaturedTeamProjectSchema>;
+
 export const TeamInfoSchema = z.object({
   name: z.string().min(1),
   slogan: z.string().min(1),
   description: z.string().min(1),
   contactEmail: z.string().email(),
   ctaLabel: z.string().min(1),
-  featuredTeamProject: z
-    .object({
-      id: z.string().min(1),
-      title: z.string().min(1),
-      summary: z.string().min(1),
-      techStack: z.array(z.string().min(1)),
-      status: z.string().min(1),
-    })
-    .optional(),
+  featuredTeamProject: FeaturedTeamProjectSchema.optional(),
 });
 export type TeamInfo = z.infer<typeof TeamInfoSchema>;
 
@@ -62,3 +63,17 @@ export const MemberDetailResponseSchema = z.object({
   member: MemberSchema,
 });
 export type MemberDetailResponse = z.infer<typeof MemberDetailResponseSchema>;
+
+export const ContactMessageInputSchema = z.object({
+  name: z.string().trim().min(2, 'Vui lòng nhập họ và tên (tối thiểu 2 ký tự).'),
+  email: z.string().trim().email('Email không hợp lệ.'),
+  message: z.string().trim().min(10, 'Nội dung tin nhắn cần tối thiểu 10 ký tự.'),
+});
+export type ContactMessageInput = z.infer<typeof ContactMessageInputSchema>;
+
+export const ContactMessageResponseSchema = z.object({
+  ok: z.literal(true),
+  id: z.string().min(1),
+  submittedAt: z.string().min(1),
+});
+export type ContactMessageResponse = z.infer<typeof ContactMessageResponseSchema>;

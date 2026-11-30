@@ -1,3 +1,5 @@
+import { ContactSection } from '@/components/ContactSection';
+import { FeaturedProjectSection } from '@/components/FeaturedProjectSection';
 import { HeroSection } from '@/components/HeroSection';
 import { TeamShowcase } from '@/components/TeamShowcase';
 import { getTeamInfo } from '@/lib/members';
@@ -10,10 +12,14 @@ export default function HomePage() {
       <HeroSection team={team} />
       <main className="flex-1">
         <TeamShowcase />
+        {team.featuredTeamProject && (
+          <FeaturedProjectSection project={team.featuredTeamProject} />
+        )}
+        <ContactSection contactEmail={team.contactEmail} />
       </main>
       <footer className="border-t border-slate-800/80 bg-slate-950 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-slate-400 sm:flex-row sm:px-6 lg:px-8">
-          <p>{team.name} — MVP Profile Website</p>
+          <p>{team.name} — Profile Website</p>
           <a
             href={`mailto:${team.contactEmail}`}
             className="font-medium text-indigo-300 transition hover:text-indigo-200"

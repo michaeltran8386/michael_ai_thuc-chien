@@ -46,6 +46,21 @@ test.describe('Team Profile Website E2E (Desktop & Mobile)', () => {
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+
+    // US-08: Featured Team Project section
+    const featuredProject = page.locator('#featured-project');
+    await expect(
+      featuredProject.getByRole('heading', { name: 'Profile Website giới thiệu Team' }),
+    ).toBeVisible();
+
+    // US-07: Contact form submission
+    await page.getByLabel(/họ và tên/i).fill('Đối tác Demo');
+    await page.getByLabel(/email/i).fill('partner@example.com');
+    await page
+      .getByLabel(/nội dung/i)
+      .fill('Xin chào team, tôi muốn trao đổi về dự án mới.');
+    await page.getByRole('button', { name: /gửi tin nhắn/i }).click();
+    await expect(page.getByRole('status')).toContainText('Đã gửi tin nhắn thành công');
   });
 
   test('Mobile (375x812): 1-column layout, no horizontal overflow, filter and modal work', async ({
