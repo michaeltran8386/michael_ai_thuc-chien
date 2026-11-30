@@ -1,8 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { type Member, MembersResponseSchema } from '@/lib/schemas';
+import { type Member, MembersResponseSchema, type Role } from '@/lib/schemas';
 import { MemberCard } from './MemberCard';
+import { MemberDetailModal } from './MemberDetailModal';
+
+type RoleFilter = 'All' | Role;
+const ROLE_OPTIONS: readonly RoleFilter[] = ['All', 'PM', 'BA', 'FE', 'BE'];
 
 type LoadState =
   | { status: 'loading' }
@@ -11,6 +15,8 @@ type LoadState =
 
 export function TeamShowcase() {
   const [state, setState] = useState<LoadState>({ status: 'loading' });
+  const [selectedRole, setSelectedRole] = useState<RoleFilter>('All');
+  const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
 
   const fetchMembers = useCallback(async () => {
     setState({ status: 'loading' });
@@ -43,13 +49,20 @@ export function TeamShowcase() {
     void fetchMembers();
   }, [fetchMembers]);
 
+  const visibleMembers =
+    state.status === 'ready'
+      ? selectedRole === 'All'
+        ? state.members
+        : state.members.filter((member) => member.role === selectedRole)
+      : [];
+
   return (
     <section
       id="members"
       aria-labelledby="members-heading"
       className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8"
     >
-      <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2
             id="members-heading"
@@ -60,6 +73,31 @@ export function TeamShowcase() {
           <p className="mt-1 text-sm text-slate-400">
             4 vai trò phối hợp đồng bộ từ Product, Business Analysis đến Frontend &amp; Backend.
           </p>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Lọc thành viên theo vai trò"
+          className="flex flex-wrap gap-2"
+        >
+          {ROLE_OPTIONS.map((role) => {
+            const isActive = selectedRole === role;
+            return (
+              <button
+                key={role}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setSelectedRole(role)}
+                className={`cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                  isActive
+                    ? 'bg-indigo-500 text-white shadow-md shadow-indigo-500/25'
+                    : 'border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white'
+                }`}
+              >
+                {role}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -109,10 +147,21 @@ export function TeamShowcase() {
 
       {state.status === 'ready' && (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {state.members.map((member) => (
-            <MemberCard key={member.id} member={member} />
+          {visibleMembers.map((member) => (
+            <MemberCard
+              key={member.id}
+              member={member}
+              onSelect={setSelectedMemberId}
+            />
           ))}
         </div>
+      )}
+
+      {selectedMemberId !== null && (
+        <MemberDetailModal
+          memberId={selectedMemberId}
+          onClose={() => setSelectedMemberId(null)}
+        />
       )}
     </section>
   );
