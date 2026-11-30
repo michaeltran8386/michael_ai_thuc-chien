@@ -1,0 +1,102 @@
+{
+  "team": {
+    "name": "ADLC Core Team",
+    "slogan": "Xây dựng sản phẩm số tinh gọn, chuẩn mực từ yêu cầu đến vận hành",
+    "description": "Đội ngũ 4 thành viên phối hợp chặt chẽ giữa Product, Business Analysis, Frontend và Backend để mang lại giải pháp web nhanh, ổn định và dễ mở rộng.",
+    "contactEmail": "datthanh4177@gmail.com",
+    "ctaLabel": "Khám phá đội ngũ",
+    "featuredTeamProject": {
+      "id": "proj-team-profile",
+      "title": "Profile Website giới thiệu Team",
+      "summary": "Website giới thiệu tổng quan team và hồ sơ năng lực chi tiết của 4 thành viên (PM, BA, FE, BE) với dữ liệu động qua Backend API.",
+      "techStack": ["React / TypeScript", "REST API", "Responsive UI"],
+      "status": "MVP / P2 Portfolio"
+    }
+  },
+  "members": [
+    {
+      "id": "member-pm-01",
+      "fullName": "Nguyễn Minh Quân (Sample PM)",
+      "role": "PM",
+      "roleTitle": "Product / Project Manager",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=PM-Team",
+      "shortBio": "Điều phối phạm vi MVP, quản lý tiến độ sprint và gắn kết Stakeholder với đội ngũ kỹ thuật.",
+      "skills": ["Product Strategy", "Agile / Scrum", "Roadmap Planning", "Risk Management"],
+      "experience": "3+ năm điều phối dự án phần mềm web & MVP theo quy trình Agile.",
+      "featuredProjects": [
+        {
+          "name": "Profile Website giới thiệu Team",
+          "role": "Chốt phạm vi MVP, ước lượng timeline và điều phối tiến độ"
+        }
+      ],
+      "contacts": {
+        "email": "datthanh4177@gmail.com",
+        "linkedin": "https://linkedin.com/in/demo-pm-member",
+        "github": "https://github.com/demo-pm-member"
+      }
+    },
+    {
+      "id": "member-ba-02",
+      "fullName": "Trần Thảo Vy (Sample BA)",
+      "role": "BA",
+      "roleTitle": "Business Analyst",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=BA-Team",
+      "shortBio": "Phân tích nghiệp vụ, chuẩn hóa User Story và bộ tiêu chí chấp nhận (Acceptance Criteria) rõ ràng.",
+      "skills": ["SRS / PRD", "User Story Mapping", "Acceptance Criteria", "Stakeholder Interview"],
+      "experience": "2+ năm phân tích yêu cầu hệ thống web, thiết kế luồng nghiệp vụ và đặc tả API.",
+      "featuredProjects": [
+        {
+          "name": "Profile Website giới thiệu Team",
+          "role": "Làm rõ câu hỏi mở với Stakeholder và chuẩn hóa bộ AC chi tiết"
+        }
+      ],
+      "contacts": {
+        "email": "datthanh4177@gmail.com",
+        "linkedin": "https://linkedin.com/in/demo-ba-member",
+        "github": "https://github.com/demo-ba-member"
+      }
+    },
+    {
+      "id": "member-fe-03",
+      "fullName": "Lê Hoàng Nam (Sample FE)",
+      "role": "FE",
+      "roleTitle": "Frontend Developer",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=FE-Team",
+      "shortBio": "Xây dựng giao diện hiện đại, tải nhanh, tối ưu trải nghiệm người dùng trên cả Desktop và Mobile.",
+      "skills": ["React", "TypeScript", "Tailwind CSS", "Responsive Design"],
+      "experience": "2+ năm phát triển giao diện web SPA, tối ưu hiệu năng và xử lý trạng thái UI.",
+      "featuredProjects": [
+        {
+          "name": "Profile Website giới thiệu Team",
+          "role": "Dựng giao diện Hero, danh sách thẻ thành viên, Role Filter, Modal chi tiết & trạng thái Loading/Error"
+        }
+      ],
+      "contacts": {
+        "email": "datthanh4177@gmail.com",
+        "linkedin": "https://linkedin.com/in/demo-fe-member",
+        "github": "https://github.com/demo-fe-member"
+      }
+    },
+    {
+      "id": "member-be-04",
+      "fullName": "Phạm Đức Anh (Sample BE)",
+      "role": "BE",
+      "roleTitle": "Backend Developer",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=BE-Team",
+      "shortBio": "Thiết kế cấu trúc dữ liệu sạch và cung cấp REST API ổn định, dễ mở rộng cho hệ thống.",
+      "skills": ["Node.js", "REST API", "PostgreSQL / JSON Seed", "API Testing"],
+      "experience": "2+ năm xây dựng dịch vụ Backend API, chuẩn hóa schema dữ liệu và kiểm thử tích hợp.",
+      "featuredProjects": [
+        {
+          "name": "Profile Website giới thiệu Team",
+          "role": "Thiết kế schema thành viên, seed data và API GET /api/members, GET /api/members/:id"
+        }
+      ],
+      "contacts": {
+        "email": "datthanh4177@gmail.com",
+        "linkedin": "https://linkedin.com/in/demo-be-member",
+        "github": "https://github.com/demo-be-member"
+      }
+    }
+  ]
+}
