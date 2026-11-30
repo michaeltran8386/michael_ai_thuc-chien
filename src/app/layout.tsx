@@ -1,5 +1,12 @@
 import type { Metadata } from 'next';
+import { Be_Vietnam_Pro } from 'next/font/google';
 import './globals.css';
+
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'ADLC Core Team — Hồ sơ năng lực & Đội ngũ',
@@ -14,7 +21,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi">
-      <body className="min-h-screen bg-slate-950 text-slate-100 antialiased">
+      <body
+        className={`${beVietnamPro.className} min-h-screen bg-white text-slate-900 antialiased selection:bg-orange-100 selection:text-orange-950`}
+      >
         {children}
       </body>
     </html>

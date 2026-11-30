@@ -60,17 +60,17 @@ export function TeamShowcase() {
     <section
       id="members"
       aria-labelledby="members-heading"
-      className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8"
+      className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2
             id="members-heading"
-            className="text-2xl font-bold tracking-tight text-white sm:text-3xl"
+            className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
           >
             Đội ngũ nòng cốt
           </h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1.5 text-sm text-slate-600">
             4 vai trò phối hợp đồng bộ từ Product, Business Analysis đến Frontend &amp; Backend.
           </p>
         </div>
@@ -88,10 +88,10 @@ export function TeamShowcase() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setSelectedRole(role)}
-                className={`cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                className={`cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                   isActive
-                    ? 'bg-indigo-500 text-white shadow-md shadow-indigo-500/25'
-                    : 'border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white'
+                    ? 'bg-orange-600 text-white shadow-[0_2px_8px_rgba(234,88,12,0.2)]'
+                    : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-700'
                 }`}
               >
                 {role}
@@ -111,18 +111,18 @@ export function TeamShowcase() {
           {[0, 1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-72 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/60 p-6"
+              className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-slate-50 p-6"
             >
-              <div className="flex items-center gap-4">
-                <div className="h-16 w-16 rounded-full bg-slate-800" />
+              <div className="flex items-center gap-3.5">
+                <div className="h-14 w-14 rounded-full bg-slate-200" />
                 <div className="flex-1 space-y-2">
-                  <div className="h-4 w-24 rounded bg-slate-800" />
-                  <div className="h-5 w-32 rounded bg-slate-800" />
+                  <div className="h-4 w-24 rounded bg-slate-200" />
+                  <div className="h-5 w-32 rounded bg-slate-200" />
                 </div>
               </div>
               <div className="mt-6 space-y-2">
-                <div className="h-3.5 w-full rounded bg-slate-800" />
-                <div className="h-3.5 w-5/6 rounded bg-slate-800" />
+                <div className="h-3.5 w-full rounded bg-slate-200" />
+                <div className="h-3.5 w-5/6 rounded bg-slate-200" />
               </div>
             </div>
           ))}
@@ -132,13 +132,13 @@ export function TeamShowcase() {
       {state.status === 'error' && (
         <div
           role="alert"
-          className="rounded-2xl border border-rose-500/30 bg-rose-950/30 p-8 text-center"
+          className="rounded-2xl border border-orange-200 bg-orange-50/70 p-8 text-center"
         >
-          <p className="text-base font-medium text-rose-200">{state.message}</p>
+          <p className="text-base font-medium text-slate-900">{state.message}</p>
           <button
             type="button"
             onClick={() => void fetchMembers()}
-            className="mt-4 inline-flex cursor-pointer items-center rounded-xl bg-rose-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-400"
+            className="mt-4 inline-flex cursor-pointer items-center rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Thử lại
           </button>

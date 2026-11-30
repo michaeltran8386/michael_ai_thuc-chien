@@ -59,7 +59,7 @@ export function MemberDetailModal({ memberId, onClose }: MemberDetailModalProps)
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-[2px]"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -70,30 +70,30 @@ export function MemberDetailModal({ memberId, onClose }: MemberDetailModalProps)
         role="dialog"
         aria-modal="true"
         aria-labelledby="member-modal-title"
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl sm:p-8"
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_20px_50px_rgba(15,23,42,0.16)] sm:p-8"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
-          <h2 id="member-modal-title" className="text-lg font-semibold text-white">
+        <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <h2 id="member-modal-title" className="text-lg font-bold text-slate-900">
             Hồ sơ thành viên
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="cursor-pointer rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
+            className="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Đóng (Esc)
           </button>
         </div>
 
         {state.status === 'loading' && (
-          <div className="py-12 text-center text-sm text-slate-400">
+          <div className="py-12 text-center text-sm text-slate-500">
             Đang tải thông tin chi tiết...
           </div>
         )}
 
         {state.status === 'error' && (
-          <div role="alert" className="py-8 text-center text-sm text-rose-300">
+          <div role="alert" className="py-8 text-center text-sm text-orange-700">
             {state.message}
           </div>
         )}
@@ -104,56 +104,53 @@ export function MemberDetailModal({ memberId, onClose }: MemberDetailModalProps)
               <img
                 src={state.member.avatarUrl}
                 alt={state.member.fullName}
-                width={80}
-                height={80}
-                className="h-20 w-20 shrink-0 rounded-full border border-slate-700 bg-slate-800 object-cover"
+                width={76}
+                height={76}
+                className="h-20 w-20 shrink-0 rounded-full border border-slate-200 bg-slate-50 object-cover"
               />
               <div>
-                <span className="inline-flex rounded-md border border-indigo-400/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-300">
+                <span className="inline-flex rounded-md border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
                   {state.member.role} · {state.member.roleTitle}
                 </span>
-                <h3 className="mt-2 text-2xl font-bold text-white">
+                <h3 className="mt-2 text-2xl font-bold text-slate-900">
                   {state.member.fullName}
                 </h3>
-                <p className="mt-1 text-sm text-slate-300">{state.member.shortBio}</p>
+                <p className="mt-1 text-sm text-slate-600">{state.member.shortBio}</p>
               </div>
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-blue-700">
                 Kinh nghiệm làm việc
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-slate-200">
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">
                 {state.member.experience}
               </p>
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-blue-700">
                 Dự án tiêu biểu
               </h4>
-              <ul className="mt-2 space-y-2">
+              <ul className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/70">
                 {state.member.featuredProjects.map((project) => (
-                  <li
-                    key={project.name}
-                    className="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5"
-                  >
-                    <p className="text-sm font-semibold text-white">{project.name}</p>
-                    <p className="mt-1 text-xs text-slate-300">{project.role}</p>
+                  <li key={project.name} className="p-3.5">
+                    <p className="text-sm font-semibold text-slate-900">{project.name}</p>
+                    <p className="mt-1 text-xs text-slate-600">{project.role}</p>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-blue-700">
                 Kỹ năng
               </h4>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {state.member.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200"
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700"
                   >
                     {skill}
                   </li>
@@ -161,14 +158,14 @@ export function MemberDetailModal({ memberId, onClose }: MemberDetailModalProps)
               </ul>
             </div>
 
-            <div className="border-t border-slate-800 pt-5">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <div className="border-t border-slate-100 pt-5">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-blue-700">
                 Liên hệ hợp tác
               </h4>
               <div className="mt-3 flex flex-wrap gap-3">
                 <a
                   href={`mailto:${state.member.contacts.email}`}
-                  className="inline-flex items-center rounded-xl bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400"
+                  className="inline-flex items-center rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 >
                   Email: {state.member.contacts.email}
                 </a>
@@ -176,7 +173,7 @@ export function MemberDetailModal({ memberId, onClose }: MemberDetailModalProps)
                   href={state.member.contacts.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-700"
+                  className="inline-flex items-center rounded-xl border border-blue-200 bg-blue-50/50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 >
                   LinkedIn
                 </a>
@@ -184,7 +181,7 @@ export function MemberDetailModal({ memberId, onClose }: MemberDetailModalProps)
                   href={state.member.contacts.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-700"
+                  className="inline-flex items-center rounded-xl border border-blue-200 bg-blue-50/50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 >
                   GitHub
                 </a>

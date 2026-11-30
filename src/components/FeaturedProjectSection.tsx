@@ -9,21 +9,23 @@ export function FeaturedProjectSection({ project }: FeaturedProjectSectionProps)
     <section
       id="featured-project"
       aria-labelledby="featured-project-heading"
-      className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8"
+      className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8"
     >
-      <div className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/40 p-6 sm:p-10">
+      <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-6 sm:p-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-              {project.status}
-            </span>
-            <h2
-              id="featured-project-heading"
-              className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl"
-            >
-              {project.title}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2
+                id="featured-project-heading"
+                className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+              >
+                {project.title}
+              </h2>
+              <span className="inline-flex items-center rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">
+                {project.status}
+              </span>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               {project.summary}
             </p>
             <ul
@@ -33,7 +35,7 @@ export function FeaturedProjectSection({ project }: FeaturedProjectSectionProps)
               {project.techStack.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-200"
+                  className="rounded-lg border border-blue-200 bg-white px-3 py-1 text-xs font-medium text-blue-700"
                 >
                   {tech}
                 </li>
@@ -44,7 +46,7 @@ export function FeaturedProjectSection({ project }: FeaturedProjectSectionProps)
           <div className="shrink-0">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400"
+              className="inline-flex items-center justify-center rounded-xl bg-orange-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(234,88,12,0.2)] transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               Trao đổi hợp tác
             </a>

@@ -3,3 +3,8 @@
 html {
   scroll-behavior: smooth;
 }
+
+::selection {
+  background-color: #ffedd5;
+  color: #7c2d12;
+}
