@@ -1,0 +1,27 @@
+import { HeroSection } from '@/components/HeroSection';
+import { TeamShowcase } from '@/components/TeamShowcase';
+import { getTeamInfo } from '@/lib/members';
+
+export default function HomePage() {
+  const team = getTeamInfo();
+
+  return (
+    <div className="flex min-h-screen flex-col overflow-x-hidden">
+      <HeroSection team={team} />
+      <main className="flex-1">
+        <TeamShowcase />
+      </main>
+      <footer className="border-t border-slate-800/80 bg-slate-950 py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-slate-400 sm:flex-row sm:px-6 lg:px-8">
+          <p>{team.name} — MVP Profile Website</p>
+          <a
+            href={`mailto:${team.contactEmail}`}
+            className="font-medium text-indigo-300 transition hover:text-indigo-200"
+          >
+            {team.contactEmail}
+          </a>
+        </div>
+      </footer>
+    </div>
+  );
+}
