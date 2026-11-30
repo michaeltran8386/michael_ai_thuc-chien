@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Be_Vietnam_Pro } from 'next/font/google';
+import { MotionProvider } from '@/components/MotionProvider';
 import './globals.css';
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -22,9 +23,9 @@ export default function RootLayout({
   return (
     <html lang="vi">
       <body
-        className={`${beVietnamPro.className} min-h-screen bg-white text-slate-900 antialiased selection:bg-orange-100 selection:text-orange-950`}
+        className={`${beVietnamPro.className} min-h-screen bg-white text-zinc-950 antialiased selection:bg-orange-100 selection:text-orange-950`}
       >
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

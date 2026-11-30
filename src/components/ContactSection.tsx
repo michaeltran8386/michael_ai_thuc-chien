@@ -1,5 +1,6 @@
 'use client';
 
+import { AlertCircle, CheckCircle2, Send } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { ContactMessageResponseSchema } from '@/lib/schemas';
 
@@ -62,19 +63,19 @@ export function ContactSection({ contactEmail }: ContactSectionProps) {
       aria-labelledby="contact-heading"
       className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
-      <div className="grid grid-cols-1 gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.05)] sm:p-10 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-8 rounded-2xl border border-zinc-200 bg-white p-6 shadow-[0_1px_3px_rgba(9,9,11,0.05)] sm:p-10 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <h2
             id="contact-heading"
-            className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl"
           >
             Liên hệ với Team
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          <p className="mt-3 text-sm leading-relaxed text-zinc-600">
             Gửi lời nhắn trực tiếp cho đội ngũ hoặc liên hệ qua email{' '}
             <a
               href={`mailto:${contactEmail}`}
-              className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 transition hover:text-orange-600 hover:decoration-orange-400"
+              className="font-semibold text-zinc-950 underline decoration-orange-500 underline-offset-4 transition-colors duration-150 hover:text-orange-600"
             >
               {contactEmail}
             </a>
@@ -87,7 +88,7 @@ export function ContactSection({ contactEmail }: ContactSectionProps) {
             <div>
               <label
                 htmlFor="contact-name"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
+                className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
               >
                 Họ và tên
               </label>
@@ -99,14 +100,14 @@ export function ContactSection({ contactEmail }: ContactSectionProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Nguyễn Văn A"
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 caret-orange-600 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-950 caret-orange-600 placeholder:text-zinc-400 focus:border-zinc-950 focus:ring-2 focus:ring-orange-100 focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
+                className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
               >
                 Email
               </label>
@@ -117,7 +118,7 @@ export function ContactSection({ contactEmail }: ContactSectionProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="partner@example.com"
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 caret-orange-600 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-950 caret-orange-600 placeholder:text-zinc-400 focus:border-zinc-950 focus:ring-2 focus:ring-orange-100 focus:outline-none"
               />
             </div>
           </div>
@@ -125,7 +126,7 @@ export function ContactSection({ contactEmail }: ContactSectionProps) {
           <div>
             <label
               htmlFor="contact-message"
-              className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
+              className="block text-xs font-semibold uppercase tracking-wider text-zinc-700"
             >
               Nội dung tin nhắn
             </label>
@@ -137,34 +138,39 @@ export function ContactSection({ contactEmail }: ContactSectionProps) {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Mô tả ngắn gọn nhu cầu hợp tác hoặc dự án của bạn..."
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 caret-orange-600 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-950 caret-orange-600 placeholder:text-zinc-400 focus:border-zinc-950 focus:ring-2 focus:ring-orange-100 focus:outline-none"
             />
           </div>
 
           {submitState.status === 'error' && (
             <p
               role="alert"
-              className="rounded-xl border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-medium text-orange-800"
+              className="flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-medium text-orange-800"
             >
-              {submitState.message}
+              <AlertCircle className="h-4 w-4 shrink-0 text-orange-600" strokeWidth={1.75} aria-hidden="true" />
+              <span>{submitState.message}</span>
             </p>
           )}
 
           {submitState.status === 'success' && (
             <p
               role="status"
-              className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-medium text-blue-800"
+              className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-900"
             >
-              Đã gửi tin nhắn thành công (mã tham chiếu: {submitState.referenceId}). Team sẽ phản hồi sớm nhất!
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-600" strokeWidth={1.75} aria-hidden="true" />
+              <span>
+                Đã gửi tin nhắn thành công (mã tham chiếu: {submitState.referenceId}). Team sẽ phản hồi sớm nhất!
+              </span>
             </p>
           )}
 
           <button
             type="submit"
             disabled={submitState.status === 'submitting'}
-            className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-orange-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(234,88,12,0.2)] transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+            className="press-feedback inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(234,88,12,0.2)] hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {submitState.status === 'submitting' ? 'Đang gửi...' : 'Gửi tin nhắn'}
+            <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>{submitState.status === 'submitting' ? 'Đang gửi...' : 'Gửi tin nhắn'}</span>
           </button>
         </form>
       </div>

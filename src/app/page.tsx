@@ -17,12 +17,12 @@ export default function HomePage() {
         )}
         <ContactSection contactEmail={team.contactEmail} />
       </main>
-      <footer className="border-t border-slate-200 bg-white py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-slate-600 sm:flex-row sm:px-6 lg:px-8">
+      <footer className="border-t border-zinc-200 bg-white py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-zinc-600 sm:flex-row sm:px-6 lg:px-8">
           <p>{team.name} — Profile Website</p>
           <a
             href={`mailto:${team.contactEmail}`}
-            className="font-semibold text-blue-700 transition hover:text-orange-600"
+            className="font-semibold text-zinc-950 transition-colors duration-150 hover:text-orange-600"
           >
             {team.contactEmail}
           </a>

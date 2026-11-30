@@ -7,13 +7,13 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:3001',
+    baseURL: 'http://127.0.0.1:3002',
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'npm run dev -- -p 3001',
-    url: 'http://127.0.0.1:3001',
-    reuseExistingServer: false,
+    command: 'npm run dev -- -p 3002',
+    url: 'http://127.0.0.1:3002',
+    reuseExistingServer: !process.env.CI,
     timeout: 60000,
   },
   projects: [
